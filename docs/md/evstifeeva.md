@@ -133,9 +133,9 @@
 
 ## Результат
 
-![Диаграмма](../img/sequence-uc-03.png)
+![Диаграмма](../img/pz3-sequence-matching.png)
 
-[Редактируемый исходник](../draw/sequence-uc-03.drawio)
+[Дополнительная редактируемая схема (упрощённая)](../draw/sequence-uc-03.drawio)
 
 ## Проверка и вклад
 

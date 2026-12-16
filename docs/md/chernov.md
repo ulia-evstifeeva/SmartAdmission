@@ -139,9 +139,9 @@
 
 ## Результат
 
-![Диаграмма](../img/sequence-uc-02.png)
+![Диаграмма](../img/pz3-sequence-profile.png)
 
-[Редактируемый исходник](../draw/sequence-uc-02.drawio)
+[Дополнительная редактируемая схема (упрощённая)](../draw/sequence-uc-02.drawio)
 
 ## Проверка и вклад
 
