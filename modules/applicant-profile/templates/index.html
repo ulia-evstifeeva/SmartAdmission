@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моя анкета · SmartAdmission</title>
+<link rel="stylesheet" href="/static/style.css"><script defer src="/static/form.js"></script>
+</head><body>
+<header><b><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#08786b"/><path d="M5 15L18 9L31 15L18 21Z M10 20V25Q18 30 26 25V20L18 24Z" fill="white"/></svg>SmartAdmission</b><span>Личный кабинет</span></header>
+{% set steps=['Личные данные','Образование','Языки','Финансы','Предпочтения'] %}
+{% macro control(key, label, values=[], kind='text', hint='') %}
+<label>{{label}}
+{% if values %}<select name="{{key}}"><option value="">Выберите</option>
+{% for v in values %}<option {% if p.get(key)==v %}selected{% endif %}>{{v}}</option>{% endfor %}</select>
+{% else %}<input name="{{key}}" type="{{kind}}" value="{{p.get(key,'')}}" maxlength="80" placeholder="{{hint}}" {% if key in ['score','budget'] %}inputmode="numeric"{% endif %}>{% endif %}
+<small id="e-{{key}}"></small></label>
+{% endmacro %}
+<main><aside><h1>Моя анкета</h1><ol>{% for step in steps %}<li><button type="button"><i>{{loop.index}}</i>{{step}}</button></li>{% endfor %}</ol>
+<p>Изменения сохранятся только после последнего шага.</p></aside>
+<article>
+<form autocomplete="off" novalidate>
+<div class="line"><strong id="counter"></strong><button type="button" class="link" id="demo">Заполнить пример</button></div>
+<progress max="5" value="1"></progress>
+<section><h2>Личные данные</h2><p>Для демонстрации используйте вымышленные данные.</p>
+{{control('citizenship','Гражданство',hint='Например, Россия')}}
+{{control('city','Город проживания',hint='Например, Москва')}}
+{{control('birth_date','Дата рождения',kind='date')}}</section>
+<section hidden><h2>Образование</h2><p>Укажите текущую ступень и желаемое направление.</p>
+{{control('education','Уровень образования',options.education)}}
+{{control('field','Направление подготовки',hint='Например, информатика')}}
+{{control('score','Экзаменационный балл',hint='От 0 до 100')}}</section>
+<section hidden><h2>Языки</h2><p>Выберите уровень хотя бы для одного языка.</p>
+<div class="grid">{% for name in languages %}<label>{{name}}<select name="lang_{{loop.index0}}"><option value="">Не указан</option>{% for level in levels %}<option {% if p.get('languages',{}).get(name)==level %}selected{% endif %}>{{level}}</option>{% endfor %}</select><small id="e-lang_{{loop.index0}}"></small></label>{% endfor %}</div></section>
+<section hidden><h2>Финансы</h2><p>Сложите расходы на обучение и проживание за один год.</p>
+{{control('budget','Годовой бюджет, €',hint='Например, 12000')}}</section>
+<section hidden><h2>Предпочтения</h2><p>Выберите одну или несколько стран обучения.</p>
+<div class="choices">{% for country in countries %}<label><input type="checkbox" name="countries" value="{{country}}" {% if country in p.get('countries',[]) %}checked{% endif %}>{{country}}</label>{% endfor %}</div><small id="e-countries"></small>
+{{control('climate','Климат',options.climate)}}{{control('city_size','Размер города',options.city_size)}}</section>
+<div id="alert" role="alert"></div>
+<footer><button id="back" type="button">Назад</button><button class="primary" id="next">Далее →</button></footer>
+</form>
+<div id="result" hidden role="status"><strong>✓ &nbsp; ГОТОВО</strong><h2>Анкета успешно сохранена</h2><p id="summary"></p><h3>Подбор вузов</h3><p>Скачайте файл и передайте его в модуль подбора. Город проживания, дата рождения и гражданство останутся на этом компьютере.</p>
+<footer><button id="edit">Изменить</button><a class="primary" href="/api/profile/export">Скачать JSON</a></footer></div>
+{% if p %}<a id="saved" href="/api/profile/export">Скачать сохранённую анкету в JSON</a>{% endif %}
+</article></main></body></html>
