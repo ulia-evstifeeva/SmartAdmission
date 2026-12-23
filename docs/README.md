@@ -1048,3 +1048,26 @@ SmartAdmission — веб-приложение для персонализиро
 | Евстифеева Ю.С. (@ulia-evstifeeva) | Подбор вузов; коммит и PR ожидаются | [MD](md/evstifeeva.md), [DOCX](doc/evstifeeva.docx), [UML](draw/sequence-uc-03.drawio) |
 
 
+## ПЗ № 5 — разработка индивидуального программного модуля
+
+На основе требований и UML-диаграмм предыдущих работ реализованы три автономных прототипа SmartAdmission: регистрация, анкета абитуриента и персонализированный подбор вузов. Стек: Python 3.12, Flask, SQLite, HTML, CSS и JavaScript. Модуль подбора также проверен в среде Python 3.13.15.
+
+### Материалы практической работы
+
+| Документ | Ссылка |
+|---|---|
+| Методические указания | [DOCX](../source-material/ПИ.ПЗ5.docx) |
+| Общий отчёт по ПЗ № 5 | [Markdown](md/ПИ №5.md) · [Word](doc/ПИ №5.docx) |
+
+### Индивидуальные модули
+
+| Участник | Роль | Модуль | UML | Ветка и исходный код |
+|---|---|---|---|---|
+| [Юлия Евстифеева](https://github.com/ulia-evstifeeva) | Backend Developer | Подбор вузов (ФТ-05, UC-03) | [SD-03](img/pz3-sequence-matching.png) | [feature/university-matching](https://github.com/ulia-evstifeeva/SmartAdmission/tree/feature/university-matching/modules/university-matching) |
+| [Дмитрий Чернов](https://github.com/dmcher373) | Frontend Developer | Анкета абитуриента (ФТ-03, UC-02) | [SD-02](img/pz3-sequence-profile.png) | [feature/applicant-profile](https://github.com/ulia-evstifeeva/SmartAdmission/tree/feature/applicant-profile/modules/applicant-profile) |
+| [Ирина Нагина](https://github.com/irishka) | System Analyst | Регистрация (ФТ-01, UC-01) | [SD-01](img/pz3-sequence-registration.png) | [feature/user-registration](https://github.com/ulia-evstifeeva/SmartAdmission/tree/feature/user-registration/modules/user-registration) |
+
+Каждый модуль имеет собственный README с инструкцией запуска, контрактом данных и описанием сценариев. Программные модули хранятся в независимых ветках без объединения с основной веткой. Общие материалы ПЗ № 5 находятся в main; оригинальные диаграммы и документы предшествующих практических работ сохранены.
+
+
+
