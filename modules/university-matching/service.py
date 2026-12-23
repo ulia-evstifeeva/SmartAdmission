@@ -6,7 +6,10 @@ import hashlib
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from profile_schema import validate_profile, LEVELS, COUNTRIES, FIELDS, EDUCATION
+if __package__:
+    from .profile_schema import validate_profile, LEVELS, COUNTRIES, FIELDS, EDUCATION
+else:
+    from profile_schema import validate_profile, LEVELS, COUNTRIES, FIELDS, EDUCATION
 
 class CatalogError(RuntimeError):
     pass
