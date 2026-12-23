@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><h1>Найди своё<br><span>направление</span></h1><p>Персональный маршрут к международному образованию — от регистрации до подходящих учебных программ</p>
+  {% if account and 'profile' in connected %}<a class="button primary" href="/profile">Перейти к анкете →</a>
+  {% elif 'registration' in connected %}<a class="button primary" href="/registration">Начать подбор →</a>{% endif %}</div>
+  <div class="hero-aside"><span class="hero-number">60</span><p>Демонстрационных программ<br>в пяти странах</p><div class="country-line">Германия · Нидерланды · Финляндия · Польша · Чехия</div></div>
+</section>
+<section class="stages">
+  <article class="panel"><span class="step">01</span><h2>Создай аккаунт</h2><p>Один профиль для твоих образовательных целей</p>{% if 'registration' in connected %}<a class="link" href="/registration">Регистрация →</a>{% else %}<small>Компонент ещё не подключён</small>{% endif %}</article>
+  <article class="panel"><span class="step">02</span><h2>Расскажи о себе</h2><p>Укажи образование, языки, бюджет и страны</p>{% if 'profile' in connected %}<a class="link" href="/profile">Анкета →</a>{% else %}<small>Компонент ещё не подключён</small>{% endif %}</article>
+  <article class="panel"><span class="step">03</span><h2>Сравни варианты</h2><p>Получи рекомендации с объяснением рейтинга</p>{% if 'matching' in connected %}<a class="link" href="/matching">Рекомендации →</a>{% else %}<small>Компонент ещё не подключён</small>{% endif %}</article>
+</section>
+<div class="notice">Учебный прототип. Все программы, цены и условия вымышлены; рейтинг отражает соответствие анкете, а не вероятность поступления</div>
+{% endblock %}
