@@ -12,7 +12,7 @@ from werkzeug.exceptions import BadRequest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-PAGE_TITLE = "SmartAdmission — Образование"
+PAGE_TITLE = "SmartAdmission — Личный кабинет"
 
 
 def module(name, filename):
@@ -45,7 +45,33 @@ def requires_user(view):
 
 # Точка подключения Ирины
 def install_registration(app):
-    pass
+    service = module("user-registration", "service")
+    service.init_db(app.config["DB_PATH"])
+    app.config["CONNECTED"].add("registration")
+
+    @app.route("/registration", methods=["GET", "POST"])
+    def registration():
+        if request.method == "GET":
+            return render_template("registration.html", values={})
+        values = {key: request.form.get(key, "") for key in ("name", "email")}
+        password = request.form.get("password", "")
+        if password != request.form.get("confirmation", ""):
+            return render_template("registration.html", values=values, error="Пароли не совпадают"), 400
+        result = service.register_user(values["name"], values["email"], password,
+                                       db_path=app.config["DB_PATH"])
+        if not result["ok"]:
+            status = 409 if result.get("code") == "duplicate" else 400
+            return render_template("registration.html", values=values, error=result["error"]), status
+        user = result["user"]
+        session.clear()
+        session.update(user_id=user["user_id"], name=user["name"])
+        flash("Аккаунт создан, почта подтверждена в демонстрационном режиме", "success")
+        return redirect("/profile" if "profile" in app.config["CONNECTED"] else "/")
+
+    @app.post("/logout")
+    def logout():
+        session.clear()
+        return redirect("/")
 
 
 # Точка подключения Дмитрия: анкета
