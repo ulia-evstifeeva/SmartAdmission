@@ -7,12 +7,12 @@ from functools import wraps
 from importlib import import_module
 from pathlib import Path
 
-from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, current_app, flash, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.exceptions import BadRequest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-PAGE_TITLE = "SmartAdmission — Образование"
+PAGE_TITLE = "SmartAdmission — Твой образовательный маршрут"
 
 
 def module(name, filename):
@@ -38,7 +38,7 @@ def requires_user(view):
             if request.path.startswith("/api/"):
                 return jsonify(message="Сначала зарегистрируйся"), 401
             flash("Сначала зарегистрируйся", "error")
-            return redirect("/registration")
+            return redirect("/registration" if "registration" in current_app.config["CONNECTED"] else "/")
         return view(*args, **kwargs)
     return guarded
 
@@ -50,7 +50,51 @@ def install_registration(app):
 
 # Точка подключения Дмитрия: анкета
 def install_profile(app):
-    pass
+    profile_module = module("applicant-profile", "app")
+    app.config["CONNECTED"].add("profile")
+
+    def saved_profile():
+        return profile_module.profile(db_path=app.config["DB_PATH"], user_id=session["user_id"])
+
+    def form_values(canonical):
+        if not canonical:
+            return {}
+        invert = lambda choices, value: next((key for key, code in choices.items() if code == value), "")
+        pm = profile_module
+        return {"citizenship": canonical.get("citizenship", ""), "city": canonical.get("city", ""),
+                "birth_date": canonical.get("birth_date", ""),
+                "education": invert(pm.INT_EDUCATION, canonical["education_level"]),
+                "field": invert(pm.INT_FIELDS, canonical["field"]),
+                "score": canonical["exam_score"], "budget": canonical["budget_eur"],
+                "climate": invert(pm.INT_CLIMATE, canonical["climate"]),
+                "city_size": invert(pm.INT_CITY, canonical["city_size"]),
+                "countries": [invert(pm.INT_COUNTRIES, c) for c in canonical["preferred_countries"]],
+                "languages": {invert(pm.INT_LANGUAGES, l["language"]): "Носитель" if l["level"]=="native" else l["level"]
+                              for l in canonical["languages"]}}
+
+    @app.route("/profile", methods=["GET", "POST"])
+    @requires_user
+    def profile_page():
+        pm = profile_module
+        values, errors = form_values(saved_profile()), {}
+        if request.method == "POST":
+            values, errors = pm.validate(request.form, integrated=True)
+            if not errors:
+                data = pm.canonical_profile(values, session["user_id"])
+                pm.profile(data, db_path=app.config["DB_PATH"], user_id=session["user_id"])
+                flash("Анкета сохранена. Можно переходить к подбору", "success")
+                return redirect("/matching" if "matching" in app.config["CONNECTED"] else "/profile")
+            # При ошибке сохраняем введённые значения для исправления.
+            for field in ("birth_date", "score", "budget"):
+                values[field] = request.form.get(field, "")
+        return render_template("profile.html", p=values, errors=errors, languages=list(pm.INT_LANGUAGES),
+                               levels=pm.LEVELS, countries=list(pm.INT_COUNTRIES), choices=pm.INT_OPTIONS,
+                               fields=list(pm.INT_FIELDS)), 400 if errors else 200
+
+    @app.get("/api/profile")
+    @requires_user
+    def api_profile():
+        return jsonify(profile=saved_profile() or None)
 
 
 # Точка подключения Юлии: рекомендации
