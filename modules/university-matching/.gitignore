@@ -1,0 +1,6 @@
+# Локальные данные и окружение
+instance/
+__pycache__/
+*.py[cod]
+.venv/
+.env
