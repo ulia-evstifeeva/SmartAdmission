@@ -32,4 +32,6 @@ SmartAdmission — веб-приложение для персонализиро
 - [Единый запуск](projects/README.md)
 - [Интерфейсы и сквозной сценарий](projects/docs/INTEGRATION.md)
 
-Интеграционная версия: [integration/pz6](https://github.com/ulia-evstifeeva/SmartAdmission/tree/integration/pz6), проверенная сборка [5d8e636](https://github.com/ulia-evstifeeva/SmartAdmission/commit/5d8e636bc2de274899311243e275b50ca0902084).
+Промежуточная интеграционная версия: [integration/pz6](https://github.com/ulia-evstifeeva/SmartAdmission/tree/integration/pz6), коммит [5d8e636](https://github.com/ulia-evstifeeva/SmartAdmission/commit/5d8e636bc2de274899311243e275b50ca0902084).
+
+Итоговая версия ПЗ № 6: [main](https://github.com/ulia-evstifeeva/SmartAdmission/tree/main), проверенный коммит [d29e547](https://github.com/ulia-evstifeeva/SmartAdmission/commit/d29e5476672c14fc0ec4d7c57b0440f19573e6f8), объединение через [PR № 9](https://github.com/ulia-evstifeeva/SmartAdmission/pull/9).

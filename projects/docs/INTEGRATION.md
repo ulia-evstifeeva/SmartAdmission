@@ -81,4 +81,6 @@ education_level: secondary, bachelor, master. field: it, business, engineering, 
 
 Из каталога исключаются программы, не соответствующие выбранной стране, направлению, уровню образования, минимальному баллу, годовому бюджету и языковому уровню. Затем рассчитывается рейтинг соответствия с учётом академических показателей, бюджета, языка, страны, климата и размера города. Сортировка: рейтинг по убыванию, стоимость по возрастанию, ID. История хранится по user_id. Максимальное время расчёта — 5 секунд. Каталог условный, не содержит действующих условий поступления.
 
-Версия разработки: [integration/pz6](https://github.com/ulia-evstifeeva/SmartAdmission/tree/integration/pz6), проверенный коммит [5d8e636](https://github.com/ulia-evstifeeva/SmartAdmission/commit/5d8e636bc2de274899311243e275b50ca0902084).
+Версия разработки: [integration/pz6](https://github.com/ulia-evstifeeva/SmartAdmission/tree/integration/pz6), проверенный промежуточный коммит [5d8e636](https://github.com/ulia-evstifeeva/SmartAdmission/commit/5d8e636bc2de274899311243e275b50ca0902084).
+
+Итоговая версия общего приложения в main — [d29e547](https://github.com/ulia-evstifeeva/SmartAdmission/commit/d29e5476672c14fc0ec4d7c57b0440f19573e6f8); интеграционная ветка принята через [PR № 9](https://github.com/ulia-evstifeeva/SmartAdmission/pull/9). Заключительная проверка запуска тимлидом выполнена успешно.
