@@ -29,3 +29,7 @@
 | GitHub | [@dmcher373](https://github.com/dmcher373) |
 
 > Обязанности отражают согласованную роль и план индивидуальной работы. Фактический вклад подтверждается коммитами и Pull Request.
+
+## Индивидуальная часть ПЗ № 6
+
+Подключение анкеты к общему контроллеру, преобразование данных в общий формат и сохранение по ID зарегистрированного абитуриента. Рабочая ветка [feature/pz6-dmitriy](https://github.com/ulia-evstifeeva/SmartAdmission/tree/feature/pz6-dmitriy), [#7](https://github.com/ulia-evstifeeva/SmartAdmission/pull/7). [Накопительный индивидуальный отчёт](../docs/md/chernov.md).

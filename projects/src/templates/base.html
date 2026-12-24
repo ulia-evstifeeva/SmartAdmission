@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">SA</span> SmartAdmission</a>
+  <nav aria-label="Основная навигация">
+    <a href="/" {% if request.path=='/' %}aria-current="page"{% endif %}>Главная</a>
+    {% if 'registration' in connected %}<a href="/registration" {% if request.path=='/registration' %}aria-current="page"{% endif %}>Регистрация</a>{% endif %}
+    {% if 'profile' in connected %}<a href="/profile" {% if request.path=='/profile' %}aria-current="page"{% endif %}>Анкета</a>{% endif %}
+    {% if 'matching' in connected %}<a href="/matching" {% if request.path=='/matching' %}aria-current="page"{% endif %}>Подбор вузов</a>{% endif %}
+  </nav>
+  {% if account %}<div class="account"><span>{{ account }} <small>№ {{ user_id }}</small></span><form method="post" action="/logout"><button class="ghost compact">Выйти</button></form></div>{% endif %}
+</header>
+<main>
+{% for category,msg in get_flashed_messages(with_categories=true) %}<div class="notice {{ category }}" role="status">{{ msg }}</div>{% endfor %}
+{% block content %}{% endblock %}
+<footer>SmartAdmission · Персональный подбор образовательных программ</footer>
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Локальные артефакты Python и SQLite
+.venv/
+__pycache__/
+instance/
+*.py[cod]
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+.env
+.DS_Store

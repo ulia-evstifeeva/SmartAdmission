@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartAdmission — Регистрация</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f7fb; display: flex; justify-content: center; padding: 40px; }
+        .card { background: #fff; border-radius: 12px; padding: 30px; width: 380px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1 { font-size: 22px; margin-bottom: 20px; }
+        label { display: block; margin-top: 14px; font-size: 14px; color: #333; }
+        input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccd; border-radius: 8px; box-sizing: border-box; }
+        button { margin-top: 20px; width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #1e4fc4; }
+        .flash { padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+        .flash.success { background: #e6f7e6; color: #1b5e20; }
+        .flash.error { background: #fdecea; color: #b71c1c; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>SmartAdmission — Регистрация</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="post">
+            <label>Имя</label>
+            <input type="text" name="name" required>
+
+            <label>Электронная почта</label>
+            <input type="email" name="email" required>
+
+            <label>Пароль</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+    </div>
+</body>
+</html>

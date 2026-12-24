@@ -1,0 +1,962 @@
+[
+  {
+    "id": 1,
+    "name": "Учебный университет «Рейн»",
+    "program": "ИТ и аналитика",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 9200,
+    "min_score": 55,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 2,
+    "name": "Учебный университет «Рейн»",
+    "program": "ИТ и аналитика",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 10800,
+    "min_score": 60,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 3,
+    "name": "Учебный университет «Рейн»",
+    "program": "ИТ и аналитика",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 12400,
+    "min_score": 65,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 4,
+    "name": "Учебный университет «Рейн»",
+    "program": "Экономика и управление",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 9650,
+    "min_score": 57,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 5,
+    "name": "Учебный университет «Рейн»",
+    "program": "Экономика и управление",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 11250,
+    "min_score": 62,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 6,
+    "name": "Учебный университет «Рейн»",
+    "program": "Экономика и управление",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 12850,
+    "min_score": 67,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 7,
+    "name": "Учебный университет «Рейн»",
+    "program": "Инженерия",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 10100,
+    "min_score": 59,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 8,
+    "name": "Учебный университет «Рейн»",
+    "program": "Инженерия",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 11700,
+    "min_score": 64,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 9,
+    "name": "Учебный университет «Рейн»",
+    "program": "Инженерия",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 13300,
+    "min_score": 69,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 10,
+    "name": "Учебный университет «Рейн»",
+    "program": "Гуманитарные науки",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 10550,
+    "min_score": 61,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 11,
+    "name": "Учебный университет «Рейн»",
+    "program": "Гуманитарные науки",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 12150,
+    "min_score": 66,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 12,
+    "name": "Учебный университет «Рейн»",
+    "program": "Гуманитарные науки",
+    "country": "DE",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 13750,
+    "min_score": 71,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 13,
+    "name": "Учебный университет «Северный канал»",
+    "program": "ИТ и аналитика",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 14500,
+    "min_score": 58,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 14,
+    "name": "Учебный университет «Северный канал»",
+    "program": "ИТ и аналитика",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 16100,
+    "min_score": 63,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 15,
+    "name": "Учебный университет «Северный канал»",
+    "program": "ИТ и аналитика",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 17700,
+    "min_score": 68,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 16,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Экономика и управление",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 14950,
+    "min_score": 60,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 17,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Экономика и управление",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 16550,
+    "min_score": 65,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 18,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Экономика и управление",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 18150,
+    "min_score": 70,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 19,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Инженерия",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 15400,
+    "min_score": 62,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 20,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Инженерия",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 17000,
+    "min_score": 67,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 21,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Инженерия",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 18600,
+    "min_score": 72,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 22,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Гуманитарные науки",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 15850,
+    "min_score": 64,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 23,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Гуманитарные науки",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 17450,
+    "min_score": 69,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 24,
+    "name": "Учебный университет «Северный канал»",
+    "program": "Гуманитарные науки",
+    "country": "NL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 19050,
+    "min_score": 74,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 25,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "ИТ и аналитика",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "it",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 10500,
+    "min_score": 61,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 26,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "ИТ и аналитика",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "it",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 12100,
+    "min_score": 66,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 27,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "ИТ и аналитика",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "it",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 13700,
+    "min_score": 71,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 28,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Экономика и управление",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "business",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 10950,
+    "min_score": 63,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 29,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Экономика и управление",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "business",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 12550,
+    "min_score": 68,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 30,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Экономика и управление",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "business",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 14150,
+    "min_score": 73,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 31,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Инженерия",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "engineering",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 11400,
+    "min_score": 65,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 32,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Инженерия",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "engineering",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 13000,
+    "min_score": 70,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 33,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Инженерия",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "engineering",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 14600,
+    "min_score": 75,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 34,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Гуманитарные науки",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "humanities",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 11850,
+    "min_score": 67,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 35,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Гуманитарные науки",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "humanities",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 13450,
+    "min_score": 72,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 36,
+    "name": "Учебный университет «Озёрный край»",
+    "program": "Гуманитарные науки",
+    "country": "FI",
+    "climate": "cool",
+    "city_size": "small",
+    "field": "humanities",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 15050,
+    "min_score": 77,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 37,
+    "name": "Учебный университет «Висла»",
+    "program": "ИТ и аналитика",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 6900,
+    "min_score": 64,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 38,
+    "name": "Учебный университет «Висла»",
+    "program": "ИТ и аналитика",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 8500,
+    "min_score": 69,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 39,
+    "name": "Учебный университет «Висла»",
+    "program": "ИТ и аналитика",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "it",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 10100,
+    "min_score": 74,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 40,
+    "name": "Учебный университет «Висла»",
+    "program": "Экономика и управление",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 7350,
+    "min_score": 66,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 41,
+    "name": "Учебный университет «Висла»",
+    "program": "Экономика и управление",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 8950,
+    "min_score": 71,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 42,
+    "name": "Учебный университет «Висла»",
+    "program": "Экономика и управление",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "business",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 10550,
+    "min_score": 76,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 43,
+    "name": "Учебный университет «Висла»",
+    "program": "Инженерия",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 7800,
+    "min_score": 68,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 44,
+    "name": "Учебный университет «Висла»",
+    "program": "Инженерия",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 9400,
+    "min_score": 73,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 45,
+    "name": "Учебный университет «Висла»",
+    "program": "Инженерия",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "engineering",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 11000,
+    "min_score": 78,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 46,
+    "name": "Учебный университет «Висла»",
+    "program": "Гуманитарные науки",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 8250,
+    "min_score": 70,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 47,
+    "name": "Учебный университет «Висла»",
+    "program": "Гуманитарные науки",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 9850,
+    "min_score": 75,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 48,
+    "name": "Учебный университет «Висла»",
+    "program": "Гуманитарные науки",
+    "country": "PL",
+    "climate": "mild",
+    "city_size": "large",
+    "field": "humanities",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 11450,
+    "min_score": 80,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 49,
+    "name": "Учебный университет «Моравия»",
+    "program": "ИТ и аналитика",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "it",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 7800,
+    "min_score": 67,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 50,
+    "name": "Учебный университет «Моравия»",
+    "program": "ИТ и аналитика",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "it",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 9400,
+    "min_score": 72,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 51,
+    "name": "Учебный университет «Моравия»",
+    "program": "ИТ и аналитика",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "it",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 11000,
+    "min_score": 77,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 52,
+    "name": "Учебный университет «Моравия»",
+    "program": "Экономика и управление",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "business",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 8250,
+    "min_score": 69,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 53,
+    "name": "Учебный университет «Моравия»",
+    "program": "Экономика и управление",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "business",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 9850,
+    "min_score": 74,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 54,
+    "name": "Учебный университет «Моравия»",
+    "program": "Экономика и управление",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "business",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 11450,
+    "min_score": 79,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 55,
+    "name": "Учебный университет «Моравия»",
+    "program": "Инженерия",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "engineering",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 8700,
+    "min_score": 71,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 56,
+    "name": "Учебный университет «Моравия»",
+    "program": "Инженерия",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "engineering",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 10300,
+    "min_score": 76,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 57,
+    "name": "Учебный университет «Моравия»",
+    "program": "Инженерия",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "engineering",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 11900,
+    "min_score": 81,
+    "language": "en",
+    "min_language_level": "C1"
+  },
+  {
+    "id": 58,
+    "name": "Учебный университет «Моравия»",
+    "program": "Гуманитарные науки",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "humanities",
+    "entry_levels": [
+      "secondary"
+    ],
+    "annual_cost_eur": 9150,
+    "min_score": 73,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 59,
+    "name": "Учебный университет «Моравия»",
+    "program": "Гуманитарные науки",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "humanities",
+    "entry_levels": [
+      "bachelor"
+    ],
+    "annual_cost_eur": 10750,
+    "min_score": 78,
+    "language": "en",
+    "min_language_level": "B2"
+  },
+  {
+    "id": 60,
+    "name": "Учебный университет «Моравия»",
+    "program": "Гуманитарные науки",
+    "country": "CZ",
+    "climate": "mild",
+    "city_size": "small",
+    "field": "humanities",
+    "entry_levels": [
+      "master"
+    ],
+    "annual_cost_eur": 12350,
+    "min_score": 83,
+    "language": "en",
+    "min_language_level": "C1"
+  }
+]

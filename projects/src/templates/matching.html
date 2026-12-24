@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Подбор вузов · SmartAdmission{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Твои рекомендации</h1><p>Сравни учебные варианты по сохранённой анкете и бюджету</p></div>
+<div class="split">
+  <section class="panel">
+    <h2>Параметры подбора</h2>
+    <div class="data-list">
+      <div><span>Уровень образования</span><strong>{{schema.EDUCATION.get(p.education_level,p.education_level)}}</strong></div>
+      <div><span>Направление</span><strong>{{schema.FIELDS.get(p.field,p.field)}}</strong></div>
+      <div><span>Баллы</span><strong>{{p.exam_score}}</strong></div>
+      <div><span>Годовой бюджет</span><strong>{{p.budget_eur}} €</strong></div>
+      <div><span>Языки</span><strong>{% for l in p.languages %}{{schema.LANGUAGES.get(l.language,l.language)}} {{l.level}}{% if not loop.last %}, {% endif %}{% endfor %}</strong></div>
+      <div><span>Страны</span><strong>{% for c in p.preferred_countries %}{{schema.COUNTRIES.get(c,c)}}{% if not loop.last %}, {% endif %}{% else %}Все страны{% endfor %}</strong></div>
+      <div><span>Климат</span><strong>{{schema.CLIMATES.get(p.climate,p.climate)}}</strong></div>
+      <div><span>Размер города</span><strong>{{schema.CITY_SIZES.get(p.city_size,p.city_size)}}</strong></div>
+    </div>
+    <form method="post" class="actions"><button class="primary">Подобрать вузы</button><a class="button ghost" href="/profile">Изменить анкету</a></form>
+    {% if error %}<div class="notice error" role="alert">{{error.rstrip('.')}}</div>{% endif %}
+  </section>
+  <section class="panel">
+    <div class="subhead"><h2>Рекомендации</h2>{% if result %}<span class="count">Найдено: {{result.recommendations|length}}</span>{% endif %}</div>
+    <p class="muted">По убыванию рейтинга соответствия</p>
+    <div class="notice">Все вузы, цены и условия вымышлены. Рейтинг не является вероятностью поступления</div>
+    {% if result and result.recommendations %}
+    <div class="cards">
+      {% for item in result.recommendations %}
+      <article class="result-card"><div class="card-top"><div><h3>{{item.name}}</h3><div class="muted">{{item.program}} · {{schema.COUNTRIES.get(item.country,item.country)}}</div></div><div class="score">{{item.match}}%</div></div>
+        <div class="pills"><span class="pill">{{"{:,.0f}".format(item.annual_cost_eur).replace(","," ")}} € / год</span><span class="pill">Балл от {{item.min_score}}</span><span class="pill">Язык {{item.min_language_level}}</span></div>
+        <details><summary>Почему этот вариант подходит?</summary><ul>{% for reason in item.reasons %}<li>{{reason}}</li>{% endfor %}</ul></details>
+      </article>
+      {% endfor %}
+    </div>
+    {% elif result %}<div class="empty"><h3>Подходящие вузы не найдены</h3>Попробуй изменить бюджет, языки или страны</div>
+    {% else %}<div class="empty"><h3>Твой список пока пуст</h3>Нажми «Подобрать вузы», чтобы получить актуальные рекомендации</div>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Анкета · SmartAdmission{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Расскажи о себе</h1><p>На основе этой анкеты будут рассчитаны рекомендации</p></div>
+<section class="panel">
+  <div class="subhead"><h2>Анкета абитуриента</h2><button id="demo" type="button" class="ghost">Заполнить пример</button></div>
+  {% if errors %}<div role="alert" class="notice error">Проверь выделенные поля — ранее сохранённые данные не изменены</div>{% endif %}
+  {% macro error(key) %}{% if key in errors %}<span class="field-error">{{ errors[key].rstrip('.') }}</span>{% endif %}{% endmacro %}
+  {% macro choose(key,label,values) %}<div><label for="{{key}}">{{label}}</label><select required id="{{key}}" name="{{key}}"><option value="">Выбери значение</option>{% for v in values %}<option value="{{v}}" {% if p.get(key)==v %}selected{% endif %}>{{v}}</option>{% endfor %}</select>{{error(key)}}</div>{% endmacro %}
+  <form method="post" id="profile-form" novalidate>
+    <div class="form-grid" style="margin-top:24px">
+      <div><label for="citizenship">Гражданство</label><input id="citizenship" name="citizenship" value="{{p.get('citizenship','')}}" maxlength="80" required>{{error('citizenship')}}</div>
+      <div><label for="city">Город проживания</label><input id="city" name="city" value="{{p.get('city','')}}" maxlength="80" required>{{error('city')}}</div>
+      <div><label for="birth_date">Дата рождения</label><input type="date" id="birth_date" name="birth_date" value="{{p.get('birth_date','')}}" required>{{error('birth_date')}}</div>
+      {{choose('education','Текущий уровень образования',choices.education)}}
+      {{choose('field','Направление подготовки',fields)}}
+      <div><label for="score">Баллы (0–100)</label><input type="number" id="score" name="score" min="0" max="100" step="1" value="{{p.get('score','')}}" required>{{error('score')}}</div>
+      <fieldset class="full"><legend>Языки и уровни</legend><div class="lang-grid">{% for lang in languages %}<div><label for="lang_{{loop.index0}}">{{lang}}</label><select id="lang_{{loop.index0}}" name="lang_{{loop.index0}}"><option value="">Не изучал(а)</option>{% for level in levels %}<option value="{{level}}" {% if p.get('languages',{}).get(lang)==level %}selected{% endif %}>{{level}}</option>{% endfor %}</select>{{error('lang_'~loop.index0)}}</div>{% endfor %}</div></fieldset>
+      <div><label for="budget">Годовой бюджет, EUR</label><input type="number" id="budget" name="budget" min="1" max="1000000" value="{{p.get('budget','')}}" required>{{error('budget')}}<small>Обучение и проживание</small></div>
+      <fieldset class="full"><legend>Страны обучения</legend><div class="chips">{% for c in countries %}<label class="chip"><input type="checkbox" name="countries" value="{{c}}" {% if c in p.get('countries',[]) %}checked{% endif %}>{{c}}</label>{% endfor %}</div>{{error('countries')}}<small>Если ничего не выбрано, подбор выполняется по всем странам</small></fieldset>
+      {{choose('climate','Климат',choices.climate)}}
+      {{choose('city_size','Размер города',choices.city_size)}}
+    </div>
+    <div class="actions"><button class="primary">Сохранить анкету{% if 'matching' in connected %} и перейти к подбору →{% endif %}</button></div>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{url_for('static',filename='profile.js')}}"></script>{% endblock %}
