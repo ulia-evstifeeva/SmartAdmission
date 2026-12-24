@@ -2,7 +2,7 @@
 
 **System Analyst · SmartAdmission**
 
-![Role](https://img.shields.io/badge/Role-System%20Analyst-475569?style=flat-square) [![GitHub](https://img.shields.io/badge/GitHub-irishka-181717?style=flat-square&logo=github)](https://github.com/irishka)
+![Role](https://img.shields.io/badge/Role-System%20Analyst-475569?style=flat-square) [![GitHub](https://img.shields.io/badge/GitHub-aniriniii-181717?style=flat-square&logo=github)](https://github.com/aniriniii)
 
 [Команда](README.md) · [Главная проекта](../README.md)
 
@@ -26,6 +26,10 @@
 |---|---|
 | Сценарий | UC-01 — Регистрация абитуриента |
 | Отчёт Markdown | [Открыть](../docs/md/nagina.md) |
-| GitHub | [@irishka](https://github.com/irishka) |
+| GitHub | [@aniriniii](https://github.com/aniriniii) |
 
 > Обязанности отражают согласованную роль и план индивидуальной работы. Фактический вклад подтверждается коммитами и Pull Request.
+
+## Индивидуальная часть ПЗ № 6
+
+Подключение регистрации к общему контроллеру SmartAdmission и согласование идентификатора пользователя для передачи в анкету. Рабочая ветка [feature/pz6-irina](https://github.com/ulia-evstifeeva/SmartAdmission/tree/feature/pz6-irina), [#6](https://github.com/ulia-evstifeeva/SmartAdmission/pull/6). [Накопительный индивидуальный отчёт](../docs/md/nagina.md).
