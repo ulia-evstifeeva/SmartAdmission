@@ -29,3 +29,7 @@
 | GitHub | [@ulia-evstifeeva](https://github.com/ulia-evstifeeva) |
 
 > Обязанности отражают согласованную роль и план индивидуальной работы. Фактический вклад подтверждается коммитами и Pull Request.
+
+## Индивидуальная часть ПЗ № 6
+
+Организация интеграции как тимлид, подготовка минимального каркаса общего приложения и подключение персонализированного подбора к сохранённой анкете. Рабочая ветка [feature/pz6-yulia](https://github.com/ulia-evstifeeva/SmartAdmission/tree/feature/pz6-yulia), [#5](https://github.com/ulia-evstifeeva/SmartAdmission/pull/5). [Накопительный индивидуальный отчёт](../docs/md/evstifeeva.md).

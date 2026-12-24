@@ -144,3 +144,38 @@
 ## Проверка и вклад
 
 Проверить основной и альтернативный поток, соответствие ФТ, открытие исходника. Коммит, PR и отзыв: добавить после выполнения.
+
+## ПЗ № 5 — индивидуальный программный модуль
+
+**Модуль:** Заполнение анкеты абитуриента. **Требования:** ФТ-03, UC-02, SD-02.
+
+В ПЗ № 5 реализована многоэтапная анкета: проверка введённых данных, запись и чтение профиля из SQLite, редактирование и экспорт JSON. Исходный прототип использовал русскоязычные справочники и один локальный профиль. Исходный код опубликован в [feature/applicant-profile](https://github.com/ulia-evstifeeva/SmartAdmission/tree/feature/applicant-profile). Запрос включения в интеграционную ветку — [#1](https://github.com/ulia-evstifeeva/SmartAdmission/pull/1). Общая отчётность ПЗ № 5 сохранена в [Markdown](ПИ%20%E2%84%965.md) и [Word](../doc/ПИ%20%E2%84%965.docx).
+
+## ПЗ № 6 — интеграция индивидуального модуля
+
+**Участник:** Чернов Д. С. (Frontend Developer, [@dmcher373](https://github.com/dmcher373)).
+
+### 1. Индивидуальная задача
+
+Подключение анкеты к общему контроллеру, преобразование данных в общий формат и сохранение по ID зарегистрированного абитуриента. Требования: ФТ-03, UC-02, SD-02. Рабочая ветка [feature/pz6-dmitriy](https://github.com/ulia-evstifeeva/SmartAdmission/tree/feature/pz6-dmitriy), общий базовый коммит [4251014](https://github.com/ulia-evstifeeva/SmartAdmission/commit/4251014ef41328495c92f8ee7f21ca4ecf10a028); запрос слияния [#7](https://github.com/ulia-evstifeeva/SmartAdmission/pull/7).
+
+### 2. Реализация и взаимодействие компонентов
+
+- В projects/src/app.py реализован install_profile(app): GET/POST /profile и GET /api/profile. Идентификатор берётся из сессии, а не из запроса браузера.
+- В modules/applicant-profile/app.py добавлены согласованные справочники INT_*, режим validate(form, integrated=True) и canonical_profile(data, user_id), преобразующие данные в JSON v1 (education_level, exam_score, budget_eur, language/level и preferred_countries).
+- Функция profile принимает db_path и user_id; запись производится после успешной валидации. При ошибке введённые значения остаются в форме, обработчик возвращает HTTP 400.
+- Добавлены projects/src/templates/profile.html и projects/src/static/profile.js. После корректного сохранения анкета передаётся на этап подбора; автономный интерфейс сохранён.
+
+### 3. Вклад, Code Review и конфликт
+
+Содержательные изменения представлены в [#7](https://github.com/ulia-evstifeeva/SmartAdmission/pull/7); идентификатор правки в общем файле — [bdaccdb](https://github.com/ulia-evstifeeva/SmartAdmission/commit/bdaccdb). Юлия проверила запрос после устранения конфликта. Дмитрий одобрил чужой запрос подбора [#5](https://github.com/ulia-evstifeeva/SmartAdmission/pull/5).
+
+В ветке анкеты строка PAGE_TITLE была изменена на «SmartAdmission — Твой образовательный маршрут». После принятия PR № 6 возник конфликт с версией регистрации. Тимлид Юлия объединила изменения в ветке Дмитрия, сохранила install_registration и install_profile, согласовала итоговый заголовок; [c45c61c](https://github.com/ulia-evstifeeva/SmartAdmission/commit/c45c61c). Автор функциональной реализации анкеты — Дмитрий; автор коммита разрешения конфликта — Юлия.
+
+### 4. Результаты проверки и вывод
+
+После разрешения конфликта тимлид запустила общую версию и подтвердила работу регистрации и анкеты. При контрольном вызове функций текущей версии профиль сохранён и прочитан по ID, другой ID не получает чужой профиль, бюджеты −100 и 0 отклоняются валидатором. В сквозной проверке параметры анкеты отображаются в разделе рекомендаций.
+
+Анкета интегрирована в общую точку входа, данные передаются в подбор в согласованном формате v1. Запрос № 7 принят в integration/pz6. Проверенная интеграционная версия: [5d8e636](https://github.com/ulia-evstifeeva/SmartAdmission/commit/5d8e636bc2de274899311243e275b50ca0902084). На дату фиксации 24.12.2026 итоговый перенос в main ещё не выполнен.
+
+[Общий отчёт](../README.md) · [Общий интерфейс приложения](../../projects/docs/INTEGRATION.md) · [Единый запуск](../../projects/README.md).
