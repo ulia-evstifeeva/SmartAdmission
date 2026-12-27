@@ -2,7 +2,7 @@
 
 > Твой путь к международному образованию
 
-**Программная инженерия · ДЭ 25-24 · Интеграция ПЗ № 6**
+**Программная инженерия · ДЭ 25-24 · ПЗ № 7 — тест-кейсы и ручное тестирование**
 
 SmartAdmission — веб-приложение для персонализированного подбора зарубежных вузов с учётом бюджета, языка, баллов и предпочтений.
 
@@ -35,3 +35,14 @@ SmartAdmission — веб-приложение для персонализиро
 Промежуточная интеграционная версия: [integration/pz6](https://github.com/ulia-evstifeeva/SmartAdmission/tree/integration/pz6), коммит [5d8e636](https://github.com/ulia-evstifeeva/SmartAdmission/commit/5d8e636bc2de274899311243e275b50ca0902084).
 
 Итоговая версия ПЗ № 6: [main](https://github.com/ulia-evstifeeva/SmartAdmission/tree/main), проверенный коммит [d29e547](https://github.com/ulia-evstifeeva/SmartAdmission/commit/d29e5476672c14fc0ec4d7c57b0440f19573e6f8), объединение через [PR № 9](https://github.com/ulia-evstifeeva/SmartAdmission/pull/9).
+
+
+## ПЗ № 7 — тест-кейсы и ручное тестирование
+
+На согласованной базовой версии [2612d79](https://github.com/ulia-evstifeeva/SmartAdmission/commit/2612d79b8a080c871aa938003a7f58901921f991) подготовлены 18 индивидуальных тест-кейсов и один сквозной сценарий (34 варианта). По журналам успешно завершены 22 ручных варианта и 12 автоматизированных вариантов регистрации; последние вручную не пройдены. В выполненных проверках дефекты приложения не зарегистрированы. Ограничения, прослеживаемость и результаты:
+
+- [Тестовые документы и журналы](tests/README.md)
+- [Карта покрытия ФТ и UC](tests/manual/coverage.md)
+- [Сводка результатов](tests/manual/summary.md)
+- [Кандидаты на автоматизацию](tests/manual/automation-candidates.md)
+- [Накопительный общий отчёт](docs/README.md)
