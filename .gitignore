@@ -9,3 +9,6 @@ instance/
 *.sqlite3-journal
 .env
 .DS_Store
+
+# Локальный кэш pytest
+.pytest_cache/
