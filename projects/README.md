@@ -49,3 +49,22 @@ $env:PORT = "0"
 Ограничения: подтверждение электронной почты имитируется, повторный вход в существующий аккаунт не реализован; используются условные учебные программы и локальная база. Рейтинг не равен вероятности поступления. Промежуточная проверенная версия — [5d8e636](https://github.com/ulia-evstifeeva/SmartAdmission/commit/5d8e636bc2de274899311243e275b50ca0902084).
 
 Итоговая версия ПЗ № 6 в main — [d29e547](https://github.com/ulia-evstifeeva/SmartAdmission/commit/d29e5476672c14fc0ec4d7c57b0440f19573e6f8) ([PR № 9](https://github.com/ulia-evstifeeva/SmartAdmission/pull/9)). Заключительный запуск тимлидом выполнен успешно.
+
+## Окружение автоматизированного тестирования (ПЗ № 8)
+
+Для проверки интегрированного приложения используется отдельное корневое Python 3.13 окружение. Flask не нужно запускать как внешний процесс: тесты обращаются к приложению через Flask test client.
+
+```powershell
+py -3.13 -m venv .venv
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install -r requirements-dev.txt
+& $py -m pytest -q
+```
+
+При желании запустить приложение в этом же окружении:
+
+```powershell
+& $py projects/src/app.py
+```
+
+Linux/macOS: `python3.13 -m venv .venv`, `.venv/bin/python -m pip install -r requirements-dev.txt`, `.venv/bin/python -m pytest -q`. Ранее описанный отдельный запуск projects/src также сохранён. Подробности тестовых наборов, изоляции и CI — [tests/README.md](../tests/README.md).
