@@ -1,0 +1,19 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+
+COPY projects/src/requirements.txt ./projects/src/requirements.txt
+COPY requirements-dev.txt .
+RUN python -m pip install --no-cache-dir -r requirements-dev.txt
+RUN groupadd --gid 10001 appuser \
+    && useradd --uid 10001 --gid 10001 --create-home appuser
+
+COPY projects/src/ ./projects/src/
+COPY modules/ ./modules/
+COPY pytest.ini .
+COPY tests/automated/ ./tests/automated/
+RUN install -d -o appuser -g appuser -m 0750 /app/.pytest_cache
+
+USER appuser
+CMD ["python", "-m", "pytest", "-q"]

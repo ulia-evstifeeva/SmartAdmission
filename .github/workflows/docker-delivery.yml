@@ -1,0 +1,119 @@
+name: Docker delivery
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Test in container
+        run: |
+          docker build -f Dockerfile.test -t pz9-tests:ci .
+          docker run --rm pz9-tests:ci
+
+      - name: Build runtime image
+        run: |
+          docker build -t pz9-app:ci \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+
+      - name: Smoke runtime image
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name pz9-ci -p 127.0.0.1:8000:5000 pz9-app:ci
+          ready=0
+          for i in {1..30}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:8000/api/health > health.json \
+              && [ "$(docker inspect --format '{{.State.Health.Status}}' pz9-ci)" = "healthy" ]; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = 1
+          cat health.json
+          python3 -c "import json; d=json.load(open('health.json')); assert d['status']=='ok' and set(d['modules'])=={'registration','profile','matching'}"
+          test "$(curl -fsS --max-time 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/)" = "200"
+          test "$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/unknown)" = "404"
+          test "$(docker exec pz9-ci id -u)" = "10001"
+          echo "Runtime smoke passed: health JSON, homepage 200, unknown path 404, non-root UID."
+
+      - name: Diagnostics and cleanup
+        if: always()
+        run: |
+          docker logs pz9-ci || true
+          docker inspect --format '{{.State.Health.Status}}' pz9-ci || true
+          docker rm -f pz9-ci || true
+
+      - name: Save verified image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker image inspect --format '{{.Id}}' pz9-app:ci > pz9-image-id.txt
+          docker save -o pz9-image.tar pz9-app:ci
+
+      - name: Upload verified image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-image
+          path: |
+            pz9-image.tar
+            pz9-image-id.txt
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify-image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-image
+
+      - name: Load verified image
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker load -i pz9-image.tar
+          test "$(docker image inspect --format '{{.Id}}' pz9-app:ci)" = "$(cat pz9-image-id.txt)"
+
+      - name: Publish to GHCR
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPOSITORY="ghcr.io/${GITHUB_REPOSITORY,,}"
+          IMAGE="$REPOSITORY:sha-$GITHUB_SHA"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          docker tag pz9-app:ci "$IMAGE"
+          docker push "$IMAGE" | tee push.log
+          DIGEST="$(sed -nE 's/.*digest: (sha256:[a-f0-9]{64}).*/\1/p' push.log | tail -n 1)"
+          test -n "$DIGEST"
+          {
+            echo "## Verified SmartAdmission image"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Tag: $IMAGE"
+            echo "- Digest: $DIGEST"
+            echo "- Pull reference: $REPOSITORY@$DIGEST"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Published $REPOSITORY@$DIGEST"
