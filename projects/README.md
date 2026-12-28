@@ -68,3 +68,24 @@ $py = '.\.venv\Scripts\python.exe'
 ```
 
 Linux/macOS: `python3.13 -m venv .venv`, `.venv/bin/python -m pip install -r requirements-dev.txt`, `.venv/bin/python -m pytest -q`. Ранее описанный отдельный запуск projects/src также сохранён. Подробности тестовых наборов, изоляции и CI — [tests/README.md](../tests/README.md).
+
+## Контейнерный запуск и доставка (ПЗ № 9)
+
+Из корня репозитория:
+
+```powershell
+docker compose up -d --build
+docker compose ps
+curl.exe -i http://127.0.0.1:8000/api/health
+docker compose down
+```
+
+Compose сохраняет SQLite и ключ сессии в именованном томе; без `-v` том не удаляется. Dockerfile и Dockerfile.test используют существующую программную часть. Проверенный удалённый образ можно получить без сборки по digest:
+
+```powershell
+$image = "ghcr.io/ulia-evstifeeva/smartadmission@sha256:2b41c3f0fe7ef3ae6f4f06702909bf6b4a081841226bb58a3d49fac21f848599"
+docker pull $image
+docker run -d --name pz9-delivered -p 127.0.0.1:8001:5000 $image
+```
+
+Фактически: healthy, HTTP 200 и UID/GID 10001, браузерный интерфейс доступен. Подробнее: [DOCKER_DELIVERY.md](docs/DOCKER_DELIVERY.md).

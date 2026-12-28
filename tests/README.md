@@ -67,3 +67,23 @@ python3.13 -m venv .venv
 Workflow: [features.yml](../.github/workflows/features.yml) при push в feature/**; [pr.yml](../.github/workflows/pr.yml) для PR в main; [smoke.yml](../.github/workflows/smoke.yml) после push в main. Обязательный status check — PR quality / quality. Сведения о демонстрации падения и восстановления — в общем отчёте.
 
 Не все ручные TC автоматизированы; браузерная проверка и реальные внешние сервисы не входят в набор.
+
+## ПЗ № 9 — проверка в Docker
+
+Из корня репозитория:
+
+```powershell
+docker build -f Dockerfile.test -t smartadmission:test .
+docker run --rm smartadmission:test
+$LASTEXITCODE
+```
+
+| Прогон | Результат | Код |
+|---|---|---|
+| Базовый локальный, ПЗ № 8 | 23 passed; 2,41 с | 0 |
+| Docker, штатный | 23 passed; 1,04 с | 0 |
+| Docker, намеренный отказ TC-MAT-05-B | 1 failed, 22 passed; 0,94 с | 1 |
+| Docker, после восстановления | 23 passed; 0,89 с | 0 |
+| Итоговый локальный | 23 passed; 1,75 с | 0 |
+
+Автотесты ПЗ № 8 не изменены в итоговом main. Обязательные проверки PR: quality и verify-image; publish не запускается в PR, на main зависит от успеха verify-image. [Демонстрация отказа и восстановления](https://github.com/ulia-evstifeeva/SmartAdmission/pull/22); [проверенный образ и публикация](https://github.com/ulia-evstifeeva/SmartAdmission/actions/runs/52205060299); [снимки](../docs/img/pz9/README.md).

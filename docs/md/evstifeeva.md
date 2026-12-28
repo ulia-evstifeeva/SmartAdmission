@@ -382,3 +382,103 @@ Deselected — случаи, исключённые фильтром марке�
 В результате я подготовила воспроизводимый набор автотестов и настроила трёхуровневый CI, продемонстрировала блокировку слияния и восстановление. Материалы готовы для использования в ПЗ № 9 после заключительного локального запуска и публикации документации.
 
 Индивидуальный вклад: я выполнила подготовку среды, автоматизацию TC-PRO, TC-REG, TC-MAT и TC-E2E, настройку CI, проверку защитного правила, демонстрацию сбоя и его восстановления, оформление отчётных материалов. История моих изменений — PR № 15–19. В отчёт не включаю не подтверждённые независимые ревью.
+
+## Практическая работа № 9 — контейнеризация и автоматизированная доставка (Docker, CD)
+
+**Индивидуальный вклад: Евстифеева Ю. С., ДЭ 25-24.**
+
+### 1. Цель, окружение и рабочий образ (задания 1–6)
+
+Я самостоятельно контейнеризировала SmartAdmission, проверила запуск и организовала CI/CD проверенного образа. Исходный main после ПЗ № 8: bf74fbdd6a5e10dded3037525311883a665a211a. Работа выполнена 28.12.2026.
+
+Windows/amd64, Docker Desktop 4.103.0, Engine 29.10.2 (Linux/amd64), Compose 5.8.1, context desktop-linux; hello-world успешно. Исходный pytest: 23 passed in 2.41s, exit 0. Учебный HTTP-пример адаптирован к существующему Flask-приложению; отдельно не реализовывался.
+
+Dockerfile: python:3.13-slim, Flask 3.1.2, /app, фабрика projects.src.app:create_app; 0.0.0.0:5000 внутри и 127.0.0.1:8000 снаружи. .dockerignore исключает локальные базы, ключи, виртуальные окружения, документацию и архивы. USER appuser (10001), HEALTHCHECK проверяет HTTP 200, status=ok и три модуля.
+
+Образ smartadmission:local запущен через docker run. GET /api/health и главная страница — 200, /unknown — 404. Диагностика id/pwd/ls/logs подтвердила UID/GID 10001, /app и корректный запуск. После stop/start контейнер снова healthy, HTTP 200.
+
+![Рисунок 9.4 — Контейнер healthy, HTTP 200 и HTTP 404](../img/pz9/04-runtime-http.png)
+
+*Рисунок 9.4 — Контейнер healthy, HTTP 200 и HTTP 404.*
+
+### 2. Постоянные данные и Docker Compose (задания 7–8)
+
+Сервис web в compose.yaml использует образ smartadmission:local, сеть Compose и именованный том smartadmission-pz9_app-data, подключённый к /app/projects/src/instance (SQLite и session.key). Отдельная сетевая СУБД не требуется: проект использует SQLite.
+
+После docker compose up -d --build сервис healthy. Зарегистрирован синтетический пользователь «Тест Docker» (docker-pz9@example.test): POST /registration — 302, профиль доступен; после выхода и пересоздания контейнера без удаления тома повторный запрос с тем же email отклонён HTTP 409. Сохранение записи подтверждено журналами до и после перезапуска и экраном отказа.
+
+![Рисунок 9.9 — Compose healthy, именованный том, HTTP 200](../img/pz9/09-compose-health.png)
+
+*Рисунок 9.9 — Compose healthy, именованный том, HTTP 200.*
+
+![Рисунок 9.12 — Повторный email после пересоздания контейнера отклонён](../img/pz9/12-duplicate-browser.png)
+
+*Рисунок 9.12 — Повторный email после пересоздания контейнера отклонён.*
+
+### 3. Контейнерные тесты и политика CI/CD (задания 9–12)
+
+Dockerfile.test устанавливает requirements-dev.txt (Flask 3.1.2, pytest 9.0.2), запускает существующие 23 теста с отдельной временной SQLite. Сборка smartadmission:test — 15,3 с; docker run --rm smartadmission:test — 23 passed in 1.04s, exit 0.
+
+Существующие features.yml, pr.yml и smoke.yml сохранены. Новый docker-delivery.yml запускается на pull_request в main и push в main. verify-image собирает тестовый образ, запускает полный набор, собирает runtime и проверяет здоровье, главную страницу 200, /unknown 404 и UID 10001. При PR publish пропускается.
+
+Только успешный push main: verify-image сохраняет образ в tar и его Image ID в артефакте verified-image (1 день). publish связывается через needs: verify-image, загружает тот же образ, сверяет ID и публикует sha-тег в GHCR без пересборки. По умолчанию contents: read; packages: write только у publish. GITHUB_TOKEN не хранится в проекте.
+
+![Рисунок 9.14 — Сборка тестового образа, 23 passed в 1,04 с, exit 0](../img/pz9/14-container-tests.png)
+
+*Рисунок 9.14 — Сборка тестового образа, 23 passed в 1,04 с, exit 0.*
+
+### 4. Публикация конфигурации и контролируемый отказ (задание 13)
+
+Ветка feature/docker-delivery, коммит f387b33, PR № 21: Feature tests — 20 passed, 3 deselected; PR quality — 23 passed; Docker delivery #1 — Success, 42 с (verify-image 34 с, publish skipped). Обязательные статусы main: quality и verify-image.
+
+В PR № 22 (feature/pz9-cd-failure-demo), коммит 79cd85e, намеренно изменено ожидание TC-MAT-05-B с [6] на [18]. Docker: 1 failed, 22 passed in 0.94s, exit 1. Три проверки красные, publish skipped, Merge недоступна. После отдельного коммита 8509dae восстановлено [6]: Docker 23 passed in 0.89s, exit 0; verify-image 30 с, feature-tests 12 с, quality 9 с, publish skipped. Демонстрационные изменения не включены в технический main.
+
+![Рисунок 9.21 — PR № 22: 3 failed, 1 skipped, слияние заблокировано](../img/pz9/21-pr-blocked.png)
+
+*Рисунок 9.21 — PR № 22: 3 failed, 1 skipped, слияние заблокировано.*
+
+![Рисунок 9.23 — PR № 22: три проверки успешны, publish skipped](../img/pz9/23-pr-restored.png)
+
+*Рисунок 9.23 — PR № 22: три проверки успешны, publish skipped.*
+
+### 5. Публикация и получение проверенного образа (задания 12–14)
+
+PR № 21 объединён с main. Технический SHA: 6b3500b40405502fcc202949699dbed5b5fbcde8. В запуске Docker delivery № 4 verify-image прошёл за 29 с; первая попытка publish завершилась отказом реестра (denied, exit 1). Пакет привязан к SmartAdmission, роль Actions — Admin. После Re-run failed jobs без изменения конфигурации: Success (21 с), publish 10 с. Причина первоначального отказа точно не установлена.
+
+Тег: ghcr.io/ulia-evstifeeva/smartadmission:sha-6b3500b40405502fcc202949699dbed5b5fbcde8. Digest: sha256:2b41c3f0fe7ef3ae6f4f06702909bf6b4a081841226bb58a3d49fac21f848599. Полученный образ успешно скачан командой docker pull по digest; RepoDigests подтвердил эту же ссылку.
+
+[GitHub Actions — запуск Docker delivery № 4](https://github.com/ulia-evstifeeva/SmartAdmission/actions/runs/52205060299)
+
+![Рисунок 9.25 — Повторный запуск CD успешен; тег и digest](../img/pz9/25-publish-summary.png)
+
+*Рисунок 9.25 — Повторный запуск CD успешен; тег и digest.*
+
+![Рисунок 9.26 — Скачивание из GHCR по digest и проверка RepoDigests](../img/pz9/26-pull-digest.png)
+
+*Рисунок 9.26 — Скачивание из GHCR по digest и проверка RepoDigests.*
+
+### 6. Повторный запуск, безопасность и вывод (задания 14–16)
+
+Доставленный образ запущен без локальной сборки: pz9-delivered, host 127.0.0.1:8001 → 5000. Статус healthy, /api/health — HTTP 200 и все три модуля; UID/GID 10001. Интерфейс открыт в браузере. Финальный локальный прогон: 23 passed in 1.75s, exit 0. Архив main содержит SHA 6b3500b40405502fcc202949699dbed5b5fbcde8.
+
+Сравнение с техническим архивом ПЗ № 8 (217ad25) с нормализацией CRLF: все 51 файл projects/src, modules и tests/automated совпадают. Проверки включают изоляцию записи, loopback и ограничение прав. Базовый тег python:3.13-slim изменяемый; доставленный образ идентифицирован digest. Удалённая среда не согласована: выполнена доставка и локальный запуск, не production deployment; сканирование уязвимостей, независимое ревью и проверка на чужом компьютере не подтверждены.
+
+![Рисунок 9.27 — Доставленный контейнер: healthy, HTTP 200, UID 10001](../img/pz9/27-delivered-health.png)
+
+*Рисунок 9.27 — Доставленный контейнер: healthy, HTTP 200, UID 10001.*
+
+![Рисунок 9.28 — Интерфейс доставленного образа на порту 8001](../img/pz9/28-delivered-browser.png)
+
+*Рисунок 9.28 — Интерфейс доставленного образа на порту 8001.*
+
+![Рисунок 9.29 — Итоговый локальный прогон 23 passed в 1,75 с, exit 0](../img/pz9/29-final-tests.png)
+
+*Рисунок 9.29 — Итоговый локальный прогон 23 passed в 1,75 с, exit 0.*
+
+Вывод: я подготовила и проверила рабочий и тестовый образы, Compose и полный цикл CI/CD; доставка и локальная работоспособность подтверждены. Инфраструктурные изменения опубликованы в PR № 21, история демонстрации — PR № 22.
+
+Точная ссылка для скачивания: `ghcr.io/ulia-evstifeeva/smartadmission@sha256:2b41c3f0fe7ef3ae6f4f06702909bf6b4a081841226bb58a3d49fac21f848599`.
+
+[PR № 21](https://github.com/ulia-evstifeeva/SmartAdmission/pull/21) · [PR № 22](https://github.com/ulia-evstifeeva/SmartAdmission/pull/22) · [Технический main](https://github.com/ulia-evstifeeva/SmartAdmission/commit/6b3500b40405502fcc202949699dbed5b5fbcde8) · [История Docker delivery](https://github.com/ulia-evstifeeva/SmartAdmission/actions/runs/52205060299)
+
+[Полный комплект из 29 снимков](../img/pz9/README.md) · [Техническая конфигурация](../../projects/docs/DOCKER_DELIVERY.md)

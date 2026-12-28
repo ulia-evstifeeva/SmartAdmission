@@ -2,7 +2,7 @@
 
 > Твой путь к международному образованию
 
-**Программная инженерия · ДЭ 25-24 · ПЗ № 8 — автоматизированное тестирование и CI**
+**Программная инженерия · ДЭ 25-24 · ПЗ № 9 — контейнеризация и автоматизированная доставка**
 
 SmartAdmission — веб-приложение для персонализированного подбора зарубежных вузов с учётом бюджета, языка, баллов и предпочтений.
 
@@ -55,3 +55,16 @@ SmartAdmission — веб-приложение для персонализиро
 - [Накопительный общий отчёт](docs/README.md)
 - [Индивидуальный отчёт Евстифеевой Ю. С.](docs/md/evstifeeva.md)
 - [Материалы ПЗ № 8](source-material/ПИ.ПЗ8.docx)
+
+## ПЗ № 9 — контейнеризация и автоматизированная доставка
+
+Техническая версия: [6b3500b](https://github.com/ulia-evstifeeva/SmartAdmission/commit/6b3500b40405502fcc202949699dbed5b5fbcde8), [PR № 21](https://github.com/ulia-evstifeeva/SmartAdmission/pull/21). Рабочий и тестовый Docker-образы; Docker Compose с сохранением SQLite, 23 теста в контейнере; обязательные quality и verify-image; контролируемое падение и восстановление [PR № 22](https://github.com/ulia-evstifeeva/SmartAdmission/pull/22). Публикация и получение образа по digest подтверждены [прогоном Docker delivery](https://github.com/ulia-evstifeeva/SmartAdmission/actions/runs/52205060299).
+
+- [Запуск и архитектура доставки](projects/docs/DOCKER_DELIVERY.md)
+- [Тестирование в Docker](tests/README.md)
+- [Накопительный общий отчёт](docs/README.md)
+- [Индивидуальный отчёт Евстифеевой Ю. С.](docs/md/evstifeeva.md)
+- [29 снимков фактических проверок](docs/img/pz9/README.md)
+- [Материалы ПЗ № 9](source-material/ПИ.ПЗ9.docx)
+
+Проверенный образ: `ghcr.io/ulia-evstifeeva/smartadmission@sha256:2b41c3f0fe7ef3ae6f4f06702909bf6b4a081841226bb58a3d49fac21f848599`. Доставленный образ запущен локально на 127.0.0.1:8001; удалённый deployment не заявляется.

@@ -1,0 +1,35 @@
+# Свидетельства выполнения ПЗ № 9
+
+29 исходных снимков от 28.12.2026 из файла pz9.docx, в порядке выполнения. Изображения сохранены без изменения содержания.
+
+- [Рисунок 9.1 — Docker Desktop, Linux Engine, Compose и hello-world](01-environment.png)
+- [Рисунок 9.2 — Исходный main после ПЗ № 8, 23 passed в 2,41 с, exit 0](02-base-tests.png)
+- [Рисунок 9.3 — SmartAdmission в браузере на порту 8000](03-runtime-browser.png)
+- [Рисунок 9.4 — Контейнер healthy, HTTP 200 и HTTP 404](04-runtime-http.png)
+- [Рисунок 9.5 — Журнал Flask: запуск и HTTP-запросы](05-runtime-logs.png)
+- [Рисунок 9.6 — Диагностика, UID/GID 10001, /app](06-runtime-user.png)
+- [Рисунок 9.7 — Остановка и повторный запуск; healthy и HTTP 200](07-runtime-restart.png)
+- [Рисунок 9.8 — Сборка Compose и создание сервиса, сети, тома](08-compose-build.png)
+- [Рисунок 9.9 — Compose healthy, именованный том, HTTP 200](09-compose-health.png)
+- [Рисунок 9.10 — Регистрация тестового аккаунта](10-registration-success.png)
+- [Рисунок 9.11 — Первичная регистрация: POST /registration 302](11-registration-log.png)
+- [Рисунок 9.12 — Повторный email после пересоздания контейнера отклонён](12-duplicate-browser.png)
+- [Рисунок 9.13 — Повторная регистрация: POST /registration 409](13-duplicate-log.png)
+- [Рисунок 9.14 — Сборка тестового образа, 23 passed в 1,04 с, exit 0](14-container-tests.png)
+- [Рисунок 9.15 — Семь новых технических файлов до коммита](15-git-status.png)
+- [Рисунок 9.16 — Feature tests: 20 passed, 3 deselected](16-feature-ci.png)
+- [Рисунок 9.17 — PR quality: 23 passed](17-pr-quality.png)
+- [Рисунок 9.18 — PR № 21: verify-image success, publish skipped](18-docker-pr.png)
+- [Рисунок 9.19 — Настройки защиты main сохранены](19-branch-protection.png)
+- [Рисунок 9.20 — Падение TC-MAT-05-B: 1 failed, 22 passed, exit 1](20-intentional-failure.png)
+- [Рисунок 9.21 — PR № 22: 3 failed, 1 skipped, слияние заблокировано](21-pr-blocked.png)
+- [Рисунок 9.22 — После восстановления 23 passed в 0,89 с, exit 0](22-container-restored.png)
+- [Рисунок 9.23 — PR № 22: три проверки успешны, publish skipped](23-pr-restored.png)
+- [Рисунок 9.24 — Основной PR № 21 объединён с main](24-pr-merged.png)
+- [Рисунок 9.25 — Повторный запуск CD успешен; тег и digest](25-publish-summary.png)
+- [Рисунок 9.26 — Скачивание из GHCR по digest и проверка RepoDigests](26-pull-digest.png)
+- [Рисунок 9.27 — Доставленный контейнер: healthy, HTTP 200, UID 10001](27-delivered-health.png)
+- [Рисунок 9.28 — Интерфейс доставленного образа на порту 8001](28-delivered-browser.png)
+- [Рисунок 9.29 — Итоговый локальный прогон 23 passed в 1,75 с, exit 0](29-final-tests.png)
+
+Отказ первоначальной публикации и успешный повторный запуск доступны в [истории запуска Docker delivery № 4](https://github.com/ulia-evstifeeva/SmartAdmission/actions/runs/52205060299); первый отказ также зафиксирован в присланном отдельно снимке журнала.
