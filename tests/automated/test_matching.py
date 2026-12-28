@@ -45,7 +45,7 @@ def test_matching_no_recommendations(expected_profile, catalog, changes):
     "budget, expected_ids",
     [
         pytest.param(12849, [], id="TC-MAT-05-A"),
-        pytest.param(12850, [18], id="TC-MAT-05-B"),
+        pytest.param(12850, [6], id="TC-MAT-05-B"),
         pytest.param(12851, [6], id="TC-MAT-05-C"),
     ],
 )
