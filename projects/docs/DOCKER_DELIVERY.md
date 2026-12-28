@@ -45,7 +45,7 @@ docker build -f Dockerfile.test -t smartadmission-tests:local .
 docker run --rm smartadmission-tests:local
 ```
 
-Ожидания: /api/health возвращает HTTP 200 и JSON status=ok, modules=[matching, profile, registration]; / — HTTP 200, /unknown — HTTP 404. Контейнер должен дождаться healthy. Тестовый процесс завершается кодом 0 при успешном прогоне; ненулевой код блокирует verify-image. 23 passed — ожидается по ПЗ № 8, а не утверждается до фактического прогона Docker.
+Ожидания: /api/health возвращает HTTP 200 и JSON status=ok, modules=[matching, profile, registration]; / — HTTP 200, /unknown — HTTP 404. Контейнер должен дождаться healthy. Тестовый процесс завершается кодом 0 при успешном прогоне; ненулевой код блокирует verify-image. 23 passed — ожидается по ПЗ № 8; фактический успешный контейнерный прогон приведён ниже.
 
 ## Политика CI/CD
 
@@ -61,4 +61,19 @@ docker run --rm smartadmission-tests:local
 
 После фактической публикации взять точное значение Pull reference в Summary, выполнить docker pull по digest и заново запустить образ на 127.0.0.1:8001:5000, без локальной сборки. Если пакет закрытый, использовать интерактивный docker login ghcr.io с собственным токеном read:packages и разрешением на пакет; не сохранять токен в файлах или скриншотах. При недоступности GHCR — полученный из успешного CI артефакт verified-image, docker load и отдельная проверка; это альтернатива доставке, не публикация. При отсутствии согласованного сервера автоматическое развёртывание не реализуется.
 
-Статусы, фактические хеши, digest и ссылки на прогоны фиксируются после выполнения в итоговом общем и индивидуальном отчётах. Исходные материалы ПЗ № 1–8 сохраняются.
+Статусы, фактические хеши, digest и ссылки на прогоны зафиксированы ниже и в общем и индивидуальном отчётах. Исходные материалы ПЗ № 1–8 сохраняются.
+
+## Фактические результаты (28.12.2026)
+
+- Базовый main `bf74fbdd6a5e10dded3037525311883a665a211a`; локальный pytest 23 passed in 2.41s.
+- Docker Desktop 4.103.0 / Engine 29.10.2 / Compose 5.8.1; Linux/amd64; hello-world успешен.
+- Локальный runtime: healthy, HTTP 200 (/api/health и /), HTTP 404 (/unknown), UID/GID 10001; повторный запуск успешен. Compose: том smartadmission-pz9_app-data; регистрация с синтетическим email 302 до пересоздания, 409 после.
+- Тестовый образ: 23 passed in 1.04s; намеренный отказ 1 failed, 22 passed in 0.94s, exit 1; восстановление 23 passed in 0.89s, exit 0.
+- [PR № 21](https://github.com/ulia-evstifeeva/SmartAdmission/pull/21) / f387b33; CI проверен, публикация в PR пропущена. [PR № 22](https://github.com/ulia-evstifeeva/SmartAdmission/pull/22) / 79cd85e → 8509dae: 3 failed, 1 skipped → 3 success, 1 skipped; Merge блокируется на обязательных quality и verify-image. Демонстрация не включена в технический main.
+- Технический main `6b3500b40405502fcc202949699dbed5b5fbcde8`. [Docker delivery № 4](https://github.com/ulia-evstifeeva/SmartAdmission/actions/runs/52205060299): verify-image 29 с; первая публикация denied, повтор только publish успешен (10 с, весь повтор 21 с). Пакет привязан к репозиторию, Actions имеет Admin; точная причина первоначального отказа не установлена.
+- Тег: `ghcr.io/ulia-evstifeeva/smartadmission:sha-6b3500b40405502fcc202949699dbed5b5fbcde8`.
+- Digest: `sha256:2b41c3f0fe7ef3ae6f4f06702909bf6b4a081841226bb58a3d49fac21f848599`.
+- Pull reference: `ghcr.io/ulia-evstifeeva/smartadmission@sha256:2b41c3f0fe7ef3ae6f4f06702909bf6b4a081841226bb58a3d49fac21f848599`.
+- Скачивание по digest подтверждено RepoDigests. Без пересборки запущен pz9-delivered на 127.0.0.1:8001: healthy, HTTP 200, UID 10001, интерфейс открыт; итоговый локальный pytest 23 passed in 1.75s, exit 0.
+
+[29 снимков](../../docs/img/pz9/README.md); [общий отчёт](../../docs/README.md); [индивидуальный отчёт](../../docs/md/evstifeeva.md). Доставка проверена локально; удалённый production deployment, сканирование уязвимостей и независимое ревью не подтверждены.
