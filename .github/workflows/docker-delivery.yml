@@ -20,12 +20,12 @@ jobs:
 
       - name: Test in container
         run: |
-          docker build -f Dockerfile.test -t pz9-tests:ci .
+          docker build -f docker/Dockerfile.test -t pz9-tests:ci .
           docker run --rm pz9-tests:ci
 
       - name: Build runtime image
         run: |
-          docker build -t pz9-app:ci \
+          docker build -f docker/Dockerfile -t pz9-app:ci \
             --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" .
 

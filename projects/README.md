@@ -74,10 +74,10 @@ Linux/macOS: `python3.13 -m venv .venv`, `.venv/bin/python -m pip install -r req
 Из корня репозитория:
 
 ```powershell
-docker compose up -d --build
-docker compose ps
+docker compose -f docker/compose.yaml up -d --build
+docker compose -f docker/compose.yaml ps
 curl.exe -i http://127.0.0.1:8000/api/health
-docker compose down
+docker compose -f docker/compose.yaml down
 ```
 
 Compose сохраняет SQLite и ключ сессии в именованном томе; без `-v` том не удаляется. Dockerfile и Dockerfile.test используют существующую программную часть. Проверенный удалённый образ можно получить без сборки по digest:

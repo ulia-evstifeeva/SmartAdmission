@@ -24,24 +24,24 @@ flowchart LR
 
 - `Dockerfile`: Python 3.13-slim, Flask 3.1.2 по имеющемуся requirements.txt, UID/GID 10001, HTTP healthcheck.
 - `Dockerfile.test`: отдельный образ с requirements-dev.txt (pytest 9.0.2), существующими 23 тестами, временной SQLite.
-- `compose.yaml`: один сервис web, loopback-публикация порта, именованный том. `docker compose down` сохраняет том; не использовать -v при сохранении его данных.
+- `compose.yaml`: один сервис web, loopback-публикация порта, именованный том. `docker compose -f docker/compose.yaml down` сохраняет том; не использовать -v при сохранении его данных.
 
 Из корня репозитория (PowerShell):
 
 ```powershell
-docker build -t smartadmission:local .
+docker build -f docker/Dockerfile -t smartadmission:local .
 docker run -d --name pz9-app -p 127.0.0.1:8000:5000 smartadmission:local
 docker ps --filter name=pz9-app
 curl.exe -i http://127.0.0.1:8000/api/health
 docker logs pz9-app
 docker stop pz9-app
 docker rm pz9-app
-docker compose config --quiet
-docker compose up --build -d
-docker compose ps
+docker compose -f docker/compose.yaml config --quiet
+docker compose -f docker/compose.yaml up --build -d
+docker compose -f docker/compose.yaml ps
 curl.exe -i http://127.0.0.1:8000/api/health
-docker compose down
-docker build -f Dockerfile.test -t smartadmission-tests:local .
+docker compose -f docker/compose.yaml down
+docker build -f docker/Dockerfile.test -t smartadmission-tests:local .
 docker run --rm smartadmission-tests:local
 ```
 
