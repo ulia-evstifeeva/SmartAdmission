@@ -73,7 +73,7 @@ Workflow: [features.yml](../.github/workflows/features.yml) при push в featu
 Из корня репозитория:
 
 ```powershell
-docker build -f Dockerfile.test -t smartadmission:test .
+docker build -f docker/Dockerfile.test -t smartadmission:test .
 docker run --rm smartadmission:test
 $LASTEXITCODE
 ```
